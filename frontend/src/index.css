@@ -1,0 +1,201 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --page: #f4f7fb;
+  --surface: #ffffff;
+  --surface-raised: #f8fafc;
+  --border: #e3e8ef;
+  --text: #111827;
+  --muted: #6b7280;
+  --subtle: #94a3b8;
+  --accent: #1769e0;
+  --accent-soft: #e8f1ff;
+  --positive: #14805f;
+  --negative: #d14343;
+  --nav: #edf3f9;
+  --shadow: 0 12px 32px rgba(43, 63, 87, 0.08);
+}
+
+:root[data-theme='dark'] {
+  --page: #101112;
+  --surface: #1c1d1f;
+  --surface-raised: #242527;
+  --border: #303235;
+  --text: #f5f7fa;
+  --muted: #a1a5ad;
+  --subtle: #737983;
+  --accent: #75aaff;
+  --accent-soft: #1b2a42;
+  --positive: #31d07b;
+  --negative: #ff6b67;
+  --nav: #151617;
+  --shadow: 0 16px 36px rgba(0, 0, 0, 0.2);
+}
+
+@layer base {
+  body {
+    background-color: var(--page);
+    color: var(--text);
+    font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  }
+}
+
+.app-shell {
+  background: var(--page) !important;
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.app-nav {
+  background: var(--nav);
+  border-color: var(--border);
+}
+
+.watt-surface,
+.terminal-panel,
+.terminal-card {
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: var(--shadow);
+}
+
+.watt-raised {
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+}
+
+.watt-muted {
+  color: var(--muted);
+}
+
+.watt-title {
+  color: var(--text);
+}
+
+.watt-accent {
+  color: var(--accent);
+}
+
+.watt-button {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 7px 16px rgba(23, 105, 224, 0.2);
+}
+
+.watt-button:hover {
+  filter: brightness(1.08);
+}
+
+.watt-grid-line {
+  border-color: var(--border);
+}
+
+.app-shell input,
+.app-shell select,
+.app-shell textarea {
+  background-color: var(--surface-raised);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.app-shell table tr {
+  border-color: var(--border);
+}
+
+.app-shell table tbody tr:hover {
+  background-color: var(--surface-raised);
+}
+
+html[data-theme='light'] .app-shell [class*='bg-slate-900'],
+html[data-theme='light'] .app-shell [class*='bg-slate-950'] {
+  background-color: var(--surface-raised) !important;
+}
+
+html[data-theme='light'] .app-shell [class*='bg-slate-800'] {
+  background-color: #e9eef5 !important;
+}
+
+html[data-theme='light'] .app-shell [class*='text-white'],
+html[data-theme='light'] .app-shell [class*='text-slate-100'],
+html[data-theme='light'] .app-shell [class*='text-slate-200'],
+html[data-theme='light'] .app-shell [class*='text-slate-300'] {
+  color: var(--text) !important;
+}
+
+html[data-theme='light'] .app-shell [class*='text-slate-400'],
+html[data-theme='light'] .app-shell [class*='text-slate-500'] {
+  color: var(--muted) !important;
+}
+
+html[data-theme='light'] .app-shell [class*='border-slate-800'],
+html[data-theme='light'] .app-shell [class*='border-slate-700'] {
+  border-color: var(--border) !important;
+}
+
+html[data-theme='light'] .app-nav nav button:hover {
+  background-color: var(--accent-soft) !important;
+  color: var(--accent) !important;
+}
+
+html[data-theme='light'] .app-nav nav button:hover svg {
+  color: var(--accent) !important;
+}
+
+html[data-theme='light'] .app-nav nav button.bg-blue-600:hover {
+  background-color: #1769e0 !important;
+  color: #ffffff !important;
+}
+
+html[data-theme='light'] .app-nav nav button.bg-blue-600:hover svg {
+  color: #ffffff !important;
+}
+
+/* Custom scrollbars for sleek trading terminal aesthetic */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0d121c;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1f293d;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
+
+/* Glassmorphism panel helper */
+.terminal-panel {
+  background: var(--surface);
+  backdrop-filter: blur(12px);
+}
+
+.terminal-card {
+  background: var(--surface);
+}
+
+/* Glow effects */
+.glow-bullish {
+  box-shadow: 0 0 25px -5px rgba(16, 185, 129, 0.35);
+}
+
+.glow-bearish {
+  box-shadow: 0 0 25px -5px rgba(244, 63, 94, 0.35);
+}
+
+.glow-neutral {
+  box-shadow: 0 0 25px -5px rgba(245, 158, 11, 0.35);
+}
+
+@media (max-width: 1023px) {
+  .app-shell main {
+    padding-bottom: 6rem;
+  }
+}
